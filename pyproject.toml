@@ -48,6 +48,11 @@ docs = ["sphinx", "myst-parser", "sphinx-design", "sphinx-copybutton"]
 requires = ["setuptools"]
 build-backend = "setuptools.build_meta"
 
+[tool.uv]
+# Pillow (pulled in by cairosvg) fixed its open advisories in 13.0, which needs
+# Python 3.11+. Require it wherever it can install; 3.10 stays on 12.x.
+constraint-dependencies = ["pillow>=13.0.0; python_full_version >= '3.11'"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 markers = ["slow: marks tests as slow (deselect with '-m \"not slow\"')"]

@@ -3,6 +3,7 @@ name: Docs
 on:
   push:
     branches: [master]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -46,3 +47,7 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+        with:
+          # The site ships ~157 MB of WAV examples; Pages file sync regularly
+          # takes 9+ minutes, longer than the action's 10-minute default.
+          timeout: 1800000
