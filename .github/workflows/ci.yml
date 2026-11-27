@@ -8,7 +8,10 @@ on:
 
 jobs:
   test:
-    runs-on: ubuntu-latest
+    # ubuntu-latest is now 26.04, whose PortAudio fails to initialize at all
+    # when no PulseAudio server is running (PaErrorCode -9999). 24.04's
+    # PortAudio falls back to ALSA, so import sounddevice works headless.
+    runs-on: ubuntu-24.04
     strategy:
       matrix:
         python-version: ["3.10", "3.11", "3.12", "3.13"]
